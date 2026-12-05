@@ -35,7 +35,7 @@ Requires macOS 14 or later (Apple Silicon and Intel).
 
 **Notes**
 - To let the cleaner see the Trash: System Settings → Privacy & Security → Full Disk Access → add MacTools.
-- To start it at login: System Settings → General → Login Items.
+- MacTools starts at login automatically. Turn it off with the "مع الإقلاع" switch at the top of the dashboard.
 - Cleanup deletes files permanently (they don't go to the Trash).
 
 ## Build from source
