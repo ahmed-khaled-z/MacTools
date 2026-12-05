@@ -733,6 +733,7 @@ struct DashboardView: View {
     @State private var gitOpen = false
     @State private var hogKind = HogKind.cpu
     @State private var pendingQuit: Hog?
+    @ObservedObject private var loginItem = LoginItem.shared
 
     var body: some View {
         VStack(spacing: 0) {
@@ -740,6 +741,9 @@ struct DashboardView: View {
                 Image(systemName: "wrench.and.screwdriver.fill").font(.title2).foregroundStyle(.tint)
                 Text("MacTools").font(.title2.bold())
                 Spacer()
+                Toggle("مع الإقلاع", isOn: Binding(get: { loginItem.enabled }, set: { loginItem.set($0) }))
+                    .toggleStyle(.switch).controlSize(.mini).font(.caption)
+                    .help("يشتغل MacTools لوحده لما الماك يقوم")
                 Button { NSApp.terminate(nil) } label: { Image(systemName: "power") }
                     .buttonStyle(.borderless).help("خروج")
             }

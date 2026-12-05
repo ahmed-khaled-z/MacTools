@@ -1,5 +1,6 @@
 import Cocoa
 import SwiftUI
+import ServiceManagement
 
 // Shared helpers for every tool file. Keep tool files free of their own copies.
 
@@ -84,4 +85,30 @@ struct Row<Trailing: View>: View {
 struct Busy: View {
     var text: String
     var body: some View { HStack(spacing: 8) { ProgressView().controlSize(.small); Text(text).foregroundStyle(.secondary) } }
+}
+
+// MARK: - Launch at login
+
+
+@MainActor
+final class LoginItem: ObservableObject {
+    static let shared = LoginItem()
+    @Published private(set) var enabled = SMAppService.mainApp.status == .enabled
+
+    func set(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+        } catch {
+            notify("مقدرتش أغير التشغيل مع الإقلاع", error.localizedDescription)
+        }
+        if SMAppService.mainApp.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
+        enabled = SMAppService.mainApp.status == .enabled
+    }
+
+    /// Turns launch-at-login on once, the first time the installed app runs. After that the user's choice sticks.
+    func enableOnFirstLaunch() {
+        guard Bundle.main.bundleURL.pathExtension == "app", !UserDefaults.standard.bool(forKey: "loginItemDefaultApplied") else { return }
+        UserDefaults.standard.set(true, forKey: "loginItemDefaultApplied")
+        if !enabled { set(true) }
+    }
 }

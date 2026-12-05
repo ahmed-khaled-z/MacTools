@@ -448,6 +448,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func applicationDidFinishLaunching(_ n: Notification) {
         ClipboardStore.shared.start()
+        if !CommandLine.arguments.contains("--snapshot") { LoginItem.shared.enableOnFirstLaunch() }
         _ = DashboardModel.shared
         ReclaimStore.shared.start()
 
