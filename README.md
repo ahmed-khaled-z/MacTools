@@ -1,6 +1,6 @@
 # MacTools 🔧
 
-A tiny macOS menu-bar app with 12 handy tools. Native Swift/SwiftUI, no dependencies. (The app's interface is in Arabic.)
+A tiny macOS menu-bar app with a live dashboard and 13 handy tools. Native Swift/SwiftUI, no dependencies. (The app's interface is in Arabic.)
 
 ## Tools
 
@@ -12,6 +12,11 @@ A tiny macOS menu-bar app with 12 handy tools. Native Swift/SwiftUI, no dependen
 | ☕ **Keep awake**: `caffeinate` with a timer | 📋 **Clipboard history**: last 30 copied items |
 | 📶 **Network**: local and public IP, speed test | 🔳 **QR code**: turn clipboard text into a QR image |
 | 🎛️ **Quick toggles**: dark mode, desktop icons, hidden files, eject disks, lock screen | 🔑 **Password generator** |
+| ⏻ **Force shutdown / restart**: force-quits all apps, then shuts down or restarts with no admin password, after a 5-second countdown you can cancel | |
+
+## Dashboard
+
+The home tab shows your last 5 copied items, disk usage, live CPU/RAM, network status, the top resource-hungry apps, running dev servers, reclaimable space, git repos with unpushed changes, and your activity.
 
 ## Install
 
