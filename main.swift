@@ -5,7 +5,7 @@ import Combine
 // MARK: - Tool registry
 
 enum Tool: String, CaseIterable, Identifiable {
-    case clean, download, ports, nodeModules, simulator, keepAwake, ocr, clipboard, network, qr, toggles, password
+    case clean, download, ports, nodeModules, simulator, keepAwake, ocr, clipboard, network, qr, toggles, password, power
     var id: String { rawValue }
 
     var title: String {
@@ -22,6 +22,7 @@ enum Tool: String, CaseIterable, Identifiable {
         case .qr: "QR Code"
         case .toggles: "مفاتيح سريعة"
         case .password: "باسوردات"
+        case .power: "إطفاء بالإجبار"
         }
     }
     var symbol: String {
@@ -38,6 +39,7 @@ enum Tool: String, CaseIterable, Identifiable {
         case .qr: "qrcode"
         case .toggles: "switch.2"
         case .password: "key.fill"
+        case .power: "power"
         }
     }
     var color: Color {
@@ -54,6 +56,7 @@ enum Tool: String, CaseIterable, Identifiable {
         case .qr: .gray
         case .toggles: .pink
         case .password: .yellow
+        case .power: .red
         }
     }
     @MainActor @ViewBuilder var view: some View {
@@ -70,6 +73,7 @@ enum Tool: String, CaseIterable, Identifiable {
         case .qr: QRView()
         case .toggles: TogglesView()
         case .password: PasswordView()
+        case .power: PowerView()
         }
     }
 }
@@ -77,7 +81,7 @@ enum Tool: String, CaseIterable, Identifiable {
 let sections: [(String, [Tool])] = [
     ("المساحة والتحميل", [.clean, .download, .ocr]),
     ("البرمجة", [.ports, .nodeModules, .simulator, .keepAwake]),
-    ("يومي", [.clipboard, .network, .qr, .toggles, .password]),
+    ("يومي", [.clipboard, .network, .qr, .toggles, .password, .power]),
 ]
 
 // MARK: - Root
